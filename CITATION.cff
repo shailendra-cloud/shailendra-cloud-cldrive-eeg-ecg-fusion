@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Code for: Attention-Based Multimodal EEG-ECG Fusion for Driver Cognitive Load Assessment"
+date-released: 2026-11-09
+license: MIT
+repository-code: "https://github.com/shailendra-cloud/cldrive-eeg-ecg-fusion"
+authors:
+  - family-names: Bansal
+    given-names: Tanisha
+    affiliation: "Thapar Institute of Engineering and Technology"
+  - family-names: Gupta
+    given-names: Manasvi
+    affiliation: "Thapar Institute of Engineering and Technology"
+  - family-names: Khurana
+    given-names: Manju
+    affiliation: "Thapar Institute of Engineering and Technology"
+  - family-names: Tiwari
+    given-names: Shailendra
+    affiliation: "Thapar Institute of Engineering and Technology"
+    orcid: "https://orcid.org/0000-0001-7209-0437"
+keywords:
+  - EEG
+  - ECG
+  - multimodal fusion
+  - driver cognitive load
+  - cross-validation
+  - data leakage
+preferred-citation:
+  type: conference-paper
+  title: "Attention-Based Multimodal EEG-ECG Fusion for Driver Cognitive Load Assessment"
+  authors:
+    - family-names: Bansal
+      given-names: Tanisha
+    - family-names: Gupta
+      given-names: Manasvi
+    - family-names: Khurana
+      given-names: Manju
+    - family-names: Tiwari
+      given-names: Shailendra
+      orcid: "https://orcid.org/0000-0001-7209-0437"
+  collection-title: "ACM India Joint International Conference on Data Science and Management of Data (CODS 2026)"
+  conference:
+    name: "CODS 2026"
+    city: "Gandhinagar"
+    country: "IN"
+    date-start: 2026-12-13
+    date-end: 2026-12-16
+  publisher:
+    name: "Association for Computing Machinery"
+  year: 2026
