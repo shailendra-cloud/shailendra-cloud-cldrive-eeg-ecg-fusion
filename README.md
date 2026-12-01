@@ -1,195 +1,211 @@
 # Attention-Based Multimodal EEG-ECG Fusion for Driver Cognitive Load Assessment
 
-Tanisha Bansal, Manasvi Gupta, Manju Khurana and Shailendra Tiwari
+Tanishq Bansal, Manasvi Gupta, Manju Khurana and Shailendra Tiwari
+Department of Computer Science and Engineering, Thapar Institute of Engineering and Technology,
+Patiala, India
 
-Accepted at **CODS 2026**, the ACM India Joint International Conference on Data Science and
-Management of Data (13 to 16 December 2026, Gandhinagar, India). This repository holds the code,
-the results and the camera-ready version of the paper.
+Code and results for the paper accepted at **CODS 2026**, the ACM India Joint International
+Conference on Data Science and Management of Data (13 to 16 December 2026, Gandhinagar, India).
 
-![Overview of the proposed model](docs/fig1_architecture.png)
+The paper proposes an attention-based network that fuses electroencephalogram (EEG) and
+electrocardiogram (ECG) windows to classify a driver's cognitive load on the public CL-Drive
+dataset. It compares the network with 16 baselines that are trained through one shared pipeline.
 
 ## Contents
 
-* `clfusion/`: data handling, cross-validation folds, the seven models, training, metrics and
-  statistics.
-* Top-level scripts: data preparation, experiment runner, cost benchmark, aggregation and
-  checks (see [Reproducing the results](#reproducing-the-results)).
-* `results/summary/`: aggregated results behind Tables 3 and 4 and Figure 2 of the paper.
-* `paper/`: LaTeX source and PDF of the camera-ready version.
-* `docs/EXPERIMENTS.md`: the full experiment guide (protocols, inner splits, normalisation,
-  training settings, model details).
+| Path | Content |
+|---|---|
+| `model.py`, `train.py` | Proposed model; training and evaluation driver |
+| `nets.py`, `model_baselines.py`, `train_baseline.py`, `aggregate_baselines.py`, `run_all_baselines.sh`, `compat.py` | The 16 baselines of Table 1: networks, registry, driver, statistics, sweep runner |
+| `model_ablations.py`, `train_ablation.py`, `aggregate_ablations.py`, `run_all_ablations.sh` | The ablation variants of Table 2: networks, driver, statistics, runner |
+| `per_class_analysis.py` | Per-class metrics, confusion matrices and per-subject accuracy from saved predictions |
+| `real_data_preprocessing.py`, `verify_data.py` | Builds the arrays from CL-Drive; checks their shapes and class counts |
+| `baseline_tests.py`, `ablation_tests.py`, `driver_and_aggregator_tests.py`, `per_class_analysis_tests.py`, `killer_tests.py`, `test_model.py` | Unit tests of the models, the drivers and the shared pipeline |
+| `run_all.sh`, `check_gpu_util.py`, `probe_env.py` | Runner for the proposed model; GPU log summary; environment report |
+| `results/` | Per-fold result files behind Table 2 and Figure 3; summary of Table 1 |
+| `data/` | Empty. See `data/README.md` |
 
-## Study design
+The Python and shell files are unchanged copies from the project's working folder (version of
+23 July 2026). `MANIFEST.sha256` lists their checksums.
 
-Seven models are trained with one shared pipeline. Only the model constructor changes.
+## Model
 
-| Model | Parameters (binary) | Description |
-|---|---|---|
-| Proposed | 2,225,392 | per-modality CBAM residual extractors, self-attention, bidirectional cross-attention, TCN |
-| Proposed-S | 120,720 | the same architecture, reduced to the size of GMU |
-| GMU | 122,578 | gated multimodal unit over a Conv1D trunk |
-| GMU-L | 2,218,274 | GMU enlarged to the size of the proposed model |
-| MulT | 428,738 | multimodal transformer for two modalities |
-| MulT-L | 2,232,266 | MulT enlarged to the size of the proposed model |
-| ECG-only | 1,925,042 | the proposed model without the EEG branch |
+Each modality has its own feature extractor: two parallel 1-D convolutions (kernel sizes 5 and 11
+for EEG, 3 and 9 for ECG), followed by residual blocks with CBAM attention (9 for EEG, 8 for ECG)
+whose dilation cycles through 1, 2, 4 and 8. The first three blocks use Instance Normalization.
+The output is pooled to 128 time steps and projected to 64 dimensions.
 
-Three evaluation protocols are used:
+A learnable positional encoding is added. Each modality then passes through self-attention, and
+two cross-attention blocks let EEG attend to ECG and ECG attend to EEG (4 heads each). The four
+sequences are concatenated and fed to a temporal convolutional network (4 blocks, dilations 1, 2,
+4 and 8). Its time-averaged output is concatenated with the time-averaged attention features and
+goes to a two-layer classifier.
 
-* **Window-level 10-fold (W).** Stratified 10-fold over all 3035 windows, pooled across
-  participants. Windows of one drive can fall on both sides of a split.
-* **Drive-grouped 10-fold (G).** A drive (one participant at one level) is never split between
-  training and test. Participants still appear on both sides.
-* **Leave-one-subject-out (L).** One participant is held out per fold (21 folds).
-
-The test fold is never used for model selection. Early stopping, the learning-rate schedule and
-the checkpoint are chosen on an inner validation split that mirrors the outer split: random
-windows for W, whole drives for G and two whole training participants for L. Each participant is
-z-scored with statistics of its inner-training windows only. Two seeds (42 and 123) are run, and
-every model sees the same folds, so all comparisons are paired.
-
-The runner also records the held-out accuracy of every epoch. From it, `aggregate.py` reports the
-number that the selection rule of the original benchmark would give (best held-out epoch,
-`bench_acc`). This measures the size of that selection effect. It is never used as a result.
-
-## Main results
-
-Table 3 of the paper: accuracy / macro-F1 (%), mean of two seeds. LOSO values are averaged over
-the 21 participants. Bold: most accurate model per column.
-
-**Binary task**
-
-| Model | W | G | L |
-|---|---|---|---|
-| Majority class | 57.92 / 36.68 | 57.92 / 36.68 | 58.16 / 34.99 |
-| Proposed | 80.10 / 79.46 | **74.91** / 74.06 | 58.70 / 50.11 |
-| Proposed-S | 79.92 / 79.33 | 73.38 / 72.44 | **59.16** / 52.57 |
-| GMU | 81.85 / 81.33 | 70.76 / 69.65 | 57.40 / 50.05 |
-| GMU-L | 82.03 / 81.53 | 69.73 / 68.85 | 59.02 / 51.40 |
-| MulT | 81.30 / 80.80 | 71.56 / 70.20 | 50.73 / 43.25 |
-| MulT-L | 81.34 / 80.68 | 70.82 / 69.24 | 52.19 / 42.55 |
-| ECG-only | **82.11** / 81.46 | 70.60 / 68.68 | 55.70 / 46.63 |
-
-**Ternary task**
-
-| Model | W | G | L |
-|---|---|---|---|
-| Majority class | 52.29 / 22.89 | 52.29 / 22.89 | 52.68 / 24.64 |
-| Proposed | 71.93 / 71.09 | **61.94** / 60.47 | **45.40** / 33.06 |
-| Proposed-S | 69.41 / 68.49 | 60.92 / 59.59 | 43.73 / 32.23 |
-| GMU | 75.02 / 74.85 | 57.56 / 56.42 | 42.41 / 30.66 |
-| GMU-L | **76.39** / 76.01 | 57.22 / 55.61 | 43.80 / 32.98 |
-| MulT | 74.53 / 74.03 | 55.95 / 53.41 | 39.72 / 28.10 |
-| MulT-L | 72.90 / 72.16 | 54.54 / 53.45 | 42.03 / 27.94 |
-| ECG-only | 70.54 / 69.76 | 57.76 / 55.81 | 39.23 / 27.36 |
-
-What the numbers show:
-
-* With window-level folds, the four fusion baselines are ahead of the proposed model on both
-  tasks.
-* With drive-grouped folds, the proposed model is the most accurate on both tasks. It leads the
-  five baselines by 3.35 to 5.19 points on the binary task and by 4.18 to 7.40 points on the
-  ternary task. After Holm correction, two of these ten comparisons are significant (Table 4 of
-  the paper).
-* Every model loses 5 to 19 points of accuracy when windows of one drive can no longer appear on
-  both sides of a split.
-* Under LOSO, no model is clearly above the majority class, so generalisation to new drivers is
-  not shown.
-
-`results/summary/REPORT.md` holds the paired tests, confidence intervals, per-class F1, the
-selection-rule comparison and the macro-F1 variants. `results/summary/cost.json` holds the
-parameters, GMACs and latency of every model.
-
-## Reproducing the results
-
-The full run takes about a day on one NVIDIA RTX A4000 (16 GB). The reported run used
-PyTorch 1.13.1 with CUDA 11.7.
-
-1. Install the dependencies. PyTorch with CUDA is assumed to be installed already.
-
-   ```
-   pip install -r requirements.txt
-   ```
-
-2. Download CL-Drive from its authors: <https://github.com/Prithila05/CL-Drive>
-   (data on Borealis, doi:10.5683/SP3/JJ2YZZ). This repository does not contain the data.
-
-3. Build the window file. The script prints a fingerprint that must match the study:
-   3035 windows, binary 1277 / 1758, ternary 802 / 1587 / 646.
-
-   ```
-   python prepare_data.py --raw_root /path/to/CL-Drive --out data/cldrive_windows.npz
-   ```
-
-   The other input routes (pre-segmented pickles, window arrays) are described in
-   `docs/EXPERIMENTS.md`.
-
-4. Run the dress rehearsal (about 1 to 1.5 h). It must end with `PREFLIGHT PASSED`.
-
-   ```
-   bash run_all.sh preflight
-   ```
-
-5. Run the full sweep, the cost benchmark and the aggregation.
-
-   ```
-   bash run_all.sh
-   ```
-
-Runs are resumable, and finished folds are skipped. Fold results go to `results/<protocol>/`,
-and the summary goes to `results/summary/`. Quick checks: `python selfcheck.py` (CPU, no data)
-and `python smoke_test.py --data data/cldrive_windows.npz` (GPU, a few minutes).
-
-## Repository layout
-
-```
-clfusion/               package: data, folds, models, train, runner, metrics, stats
-prepare_data.py         builds data/cldrive_windows.npz from CL-Drive
-run_experiments.py      trains and tests every arm, protocol, task and seed
-cost_benchmark.py       parameters, GMACs and latency per 10-s window
-aggregate.py            tables, paired tests and REPORT.md
-selfcheck.py            CPU self-checks without data
-smoke_test.py           short GPU test of every arm
-preflight_audit.py      checks of folds, splits and outputs (used by run_all.sh)
-inspect_data.py         prints the layout of a CL-Drive folder
-speed_probe.py          step time of the proposed model on the local GPU
-run_all.sh              the whole sweep, one stage after the other
-results/summary/        aggregated results of the final run
-paper/                  camera-ready paper (LaTeX source and PDF)
-docs/                   experiment guide and README figure
-```
+The model has 2,169,712 parameters with a two-class head.
 
 ## Data
 
-CL-Drive was collected and released by Angkan et al. Please cite their paper when you use the
-data: P. Angkan, B. Behinaein, Z. Mahmud, A. Bhatti, D. Rodenburg, P. Hungler and A. Etemad,
-"Multimodal Brain-Computer Interface for In-Vehicle Driver Cognitive Load Measurement: Dataset
-and Baselines", IEEE Transactions on Intelligent Transportation Systems, 2024,
-doi:10.1109/TITS.2023.3345846.
+The experiments use the public CL-Drive dataset (Angkan et al., IEEE Transactions on Intelligent
+Transportation Systems, 2024). The dataset is not redistributed here. After obtaining it, build
+and check the arrays with:
+
+```bash
+python real_data_preprocessing.py --cl_drive_root /path/to/CL-Drive --out_dir data
+python verify_data.py --data_dir data
+```
+
+EEG (four channels, 256 Hz) and ECG (three leads, 512 Hz) are resampled onto uniform grids and cut
+into non-overlapping 10-s windows aligned with the self-reports. Windows with missing samples or
+without a self-report are dropped.
+
+| Array | Shape | Content |
+|---|---|---|
+| `X_eeg.npy` | (3035, 2560, 4) | EEG windows |
+| `X_ecg.npy` | (3035, 5120, 3) | ECG windows |
+| `y_binary.npy` | (3035,) | 0 = low (score 1 to 4), 1 = high (5 to 9); 1277 and 1758 windows |
+| `y_ternary.npy` | (3035,) | 0 = low (1 to 3), 1 = medium (4 to 6), 2 = high (7 to 9); 802, 1587 and 646 windows |
+| `subject_id.npy` | (3035,) | Participant of each window; 21 participants, 89 to 162 windows each |
+
+## Evaluation protocol as implemented
+
+All 17 methods and all ablation variants run through the same functions of `train.py`. Only the
+model constructor differs. Test T13 of `baseline_tests.py` checks this by function identity.
+
+| Item | Setting |
+|---|---|
+| Tasks | Binary and ternary cognitive load |
+| 10-fold | `StratifiedKFold(n_splits=10, shuffle=True, random_state=seed)` over all windows |
+| LOSO | One participant held out per fold (21 folds) |
+| Seeds | 42 and 123; the seed of a fold is `seed + fold index` |
+| Normalization | Per participant and per channel z-score, without labels. The statistics are computed over all windows of the participant, once, before the folds are formed (`per_subject_normalize`) |
+| Loss | Focal loss (gamma 2) with label smoothing 0.1 and per-fold inverse-frequency class weights rescaled to a mean of one |
+| Augmentation | Gaussian noise (standard deviation 0.02), temporal warping (up to 10 %) and amplitude scaling (0.9 to 1.1), each applied to a batch with probability 0.5 |
+| Mixup | On half of the training batches, lambda drawn from Beta(0.2, 0.2) |
+| Optimizer | AdamW, learning rate 1e-3 per 64 samples (2e-3 at batch size 128), weight decay 1e-4 |
+| Schedule | Learning rate halved when the monitored loss has not improved for 5 epochs |
+| Budget | Batch size 128, at most 40 epochs, early stopping after 10 epochs without improvement |
+| Precision | bfloat16 autocast |
+| Monitoring and model selection | After every epoch the model is evaluated on the held-out fold. That loss drives the learning-rate schedule, that accuracy drives early stopping, and the reported result of a fold is the one of the epoch with the best held-out accuracy (`train_one_fold`). There is no separate validation split |
+| Metrics | Accuracy and macro-F1 per fold, averaged over folds and then over seeds |
+| Statistics | Two-sided paired Wilcoxon signed-rank test on per-fold accuracy, Holm-Bonferroni correction within each condition, paired Cohen's d |
+
+## Results
+
+### Table 1: accuracy (%) of the 16 baselines and the proposed model
+
+| Method | Modality | Parameters | Binary 10-fold | Binary LOSO | Ternary 10-fold | Ternary LOSO |
+|---|---|---:|---:|---:|---:|---:|
+| ShallowConvNet | EEG | 20,722 | 75.17 | 74.71 | 61.68 | 59.13 |
+| DeepConvNet | EEG | 276,827 | 57.83 | 67.51 | 47.18 | 49.52 |
+| EEGNet | EEG | 3,730 | 72.16 | 69.28 | 50.20 | 45.11 |
+| EEGTCNet | EEG | 3,990 | 69.90 | 66.87 | 39.75 | 38.82 |
+| ATCNet | EEG | 107,818 | 76.99 | 72.14 | 57.51 | 46.81 |
+| EEG Conformer | EEG | 1,825,666 | 70.70 | 70.98 | 56.54 | 50.76 |
+| ShallowConvNet | ECG | 32,722 | 59.37 | 70.27 | 46.70 | 54.86 |
+| DeepConvNet | ECG | 288,602 | 56.03 | 75.59 | 47.58 | 57.16 |
+| EEGNet | ECG | 6,274 | 57.84 | 63.97 | 37.60 | 40.24 |
+| EEGTCNet | ECG | 3,974 | 54.46 | 56.22 | 35.29 | 33.57 |
+| ATCNet | ECG | 107,786 | 77.51 | 65.77 | 58.45 | 39.30 |
+| EEG Conformer | ECG | 3,564,866 | 54.02 | 54.78 | 34.53 | 41.80 |
+| Early fusion (concatenation) | Both | 57,634 | 81.05 | 75.28 | 61.85 | 47.07 |
+| Late fusion (logit averaging) | Both | 113,700 | 84.35 | 75.85 | 66.36 | 52.61 |
+| GMU | Both | 121,698 | 84.78 | 76.87 | 67.63 | 54.52 |
+| MulT | Both | 422,178 | 80.61 | 75.09 | 70.43 | 53.43 |
+| **Proposed** | Both | 2,169,712 | **85.24** | **77.72** | **77.63** | **64.25** |
+
+Parameter counts are those of the two-class models. The companion macro-F1 table and the
+significance of every comparison are in `results/table1_summary/`.
+
+### Table 2: ablation study
+
+`results/ablation_table.txt` holds the table with accuracy, macro-F1, corrected p-values and
+effect sizes. It is rebuilt from the per-fold files with:
+
+```bash
+python aggregate_ablations.py
+```
+
+### Figure 3 and per-class metrics
+
+The per-subject accuracies, the confusion matrices and the per-class precision, recall and F1 are
+in `results/per_subject_accuracy.tex`, `results/confusion_matrices.tex` and
+`results/per_class_report.txt`. They are rebuilt from the saved predictions with:
+
+```bash
+python per_class_analysis.py
+```
+
+## Where each result of the paper comes from
+
+| Paper | Files | Run |
+|---|---|---|
+| Table 1 | `results/table1_summary/` | NVIDIA A100-SXM4-80GB, PyTorch 2.4.1, CUDA 12.1 |
+| Table 2 | `results/<variant>_seed<seed>_<task>_<protocol>.json`, `results/ablation_table.txt`, `results/ablation_summary.json` | NVIDIA RTX A4000 (16 GB), PyTorch 2.5.1, CUDA 12.1 |
+| Figure 3, per-class metrics | `results/full_seed123_ternary_loso.json`, `results/per_subject_accuracy.tex`, `results/per_class_report.txt`, `results/confusion_matrices.tex` | Same runs as Table 2 |
+
+Notes:
+
+* **Table 1.** The baseline sweep and the matching runs of the proposed model were made on a
+  shared university GPU server with a time-limited allocation. The per-fold result files of that
+  sweep are no longer available. `results/table1_summary/` holds the aggregated accuracy, macro-F1
+  and significance of every method as recorded when the sweep finished.
+* **Table 2, full-model row.** It is the mean of two runs: seed 42 from
+  `results/<task>_<protocol>.json` (at most 60 epochs, patience 15) and seed 123 from
+  `results/full_seed123_<task>_<protocol>.json` (at most 40 epochs, patience 10). All ablation
+  variants use 40 epochs and patience 10 for both seeds.
+* **Figure 3.** It shows the 21 held-out subjects of the seed-123 run of the full model on the
+  ternary task.
+* Results are not bit-identical across GPUs, drivers and library versions.
+
+## Reproducing
+
+```bash
+pip install -r requirements.txt          # PyTorch with CUDA is assumed to be installed
+python test_model.py                     # smoke test
+
+# proposed model, one condition
+python train.py --task ternary --protocol loso --batch_size 128 --epochs 40 --patience 10 --seed 42
+
+# ablation study (Table 2), its table and the per-class analysis
+BATCH=128 bash run_all.sh                # full model, seed 42 (at most 60 epochs, patience 15)
+bash run_all_ablations.sh                # full model, seed 123, and the six variants, both seeds
+python aggregate_ablations.py
+python per_class_analysis.py
+
+# baseline sweep (Table 1) and its table
+bash run_all_baselines.sh
+python aggregate_baselines.py --seeds 42 123
+```
+
+Each run writes `results/<name>_<task>_<protocol>.json` with the settings and the accuracy and
+macro-F1 of every fold. The ablation and baseline drivers also store the true and predicted labels
+of every held-out window. Runs are resumable with `--resume`.
+
+## Tests
+
+```bash
+python baseline_tests.py
+python ablation_tests.py
+python driver_and_aggregator_tests.py
+python per_class_analysis_tests.py
+python killer_tests.py
+```
 
 ## Citation
 
-If you use this code, please cite the paper:
-
 ```bibtex
 @inproceedings{bansal2026attention,
-  author    = {Bansal, Tanisha and Gupta, Manasvi and Khurana, Manju and Tiwari, Shailendra},
-  title     = {Attention-Based Multimodal {EEG-ECG} Fusion for Driver Cognitive Load Assessment},
+  author    = {Bansal, Tanishq and Gupta, Manasvi and Khurana, Manju and Tiwari, Shailendra},
+  title     = {Attention-Based Multimodal {EEG}-{ECG} Fusion for Driver Cognitive Load Assessment},
   booktitle = {ACM India Joint International Conference on Data Science and Management of Data
                (CODS 2026)},
   year      = {2026},
-  location  = {Gandhinagar, India},
-  publisher = {Association for Computing Machinery}
+  address   = {Gandhinagar, India},
+  publisher = {ACM}
 }
 ```
 
-The DOI will be added when the proceedings appear.
+## License
 
-## Licence
-
-The code is released under the MIT licence (`LICENSE`). The CL-Drive data and the ACM files in
-`paper/` (`acmart.cls`, `ACM-Reference-Format.bst`) keep their own licences.
-
-## Contact
-
-Shailendra Tiwari, Department of Computer Science and Engineering, Thapar Institute of
-Engineering and Technology, Patiala, India (shailendra@thapar.edu).
+The code in this repository is released under the MIT License (see `LICENSE`). The CL-Drive
+dataset keeps its own license and is not redistributed here.

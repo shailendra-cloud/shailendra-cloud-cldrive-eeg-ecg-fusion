@@ -1,0 +1,936 @@
+================================================================================
+PER-CLASS LOSO ANALYSIS
+================================================================================
+
+Reviewer-strict answer to: Are LOSO gains inflated by
+majority-class prediction? See per-class F1 columns below.
+
+--------------------------------------------------------------------------------
+Experiment: binary / 10fold
+--------------------------------------------------------------------------------
+  [baseline_seed42_legacy] — no per-fold predictions available
+
+  ┌── concat_no_attn_seed123 (10 folds)
+  │   Overall: acc 85.80%, macro-F1 85.30%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           85.31%    80.03%     82.59%      1277
+  │      high          86.12%    89.99%     88.01%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low      1022      255
+  │      high      176     1582
+  └────────────────────────────────────────────────────────────
+
+  ┌── concat_no_attn_seed42 (10 folds)
+  │   Overall: acc 86.23%, macro-F1 85.81%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           84.67%    82.15%     83.39%      1277
+  │      high          87.31%    89.19%     88.24%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low      1049      228
+  │      high      190     1568
+  └────────────────────────────────────────────────────────────
+
+  ┌── ecg_only_seed123 (10 folds)
+  │   Overall: acc 84.51%, macro-F1 84.13%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           81.35%    81.99%     81.67%      1277
+  │      high          86.84%    86.35%     86.59%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low      1047      230
+  │      high      240     1518
+  └────────────────────────────────────────────────────────────
+
+  ┌── ecg_only_seed42 (10 folds)
+  │   Overall: acc 85.34%, macro-F1 84.97%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           82.35%    82.93%     82.64%      1277
+  │      high          87.54%    87.09%     87.31%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low      1059      218
+  │      high      227     1531
+  └────────────────────────────────────────────────────────────
+
+  ┌── eeg_only_seed123 (10 folds)
+  │   Overall: acc 80.69%, macro-F1 79.96%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           79.35%    73.14%     76.12%      1277
+  │      high          81.54%    86.18%     83.79%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low       934      343
+  │      high      243     1515
+  └────────────────────────────────────────────────────────────
+
+  ┌── eeg_only_seed42 (10 folds)
+  │   Overall: acc 80.56%, macro-F1 79.85%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           78.89%    73.45%     76.07%      1277
+  │      high          81.64%    85.72%     83.63%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low       938      339
+  │      high      251     1507
+  └────────────────────────────────────────────────────────────
+
+  ┌── full_seed123 (10 folds)
+  │   Overall: acc 84.38%, macro-F1 83.98%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           81.44%    81.44%     81.44%      1277
+  │      high          86.52%    86.52%     86.52%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low      1040      237
+  │      high      237     1521
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_cross_attn_seed123 (10 folds)
+  │   Overall: acc 85.50%, macro-F1 85.08%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           83.51%    81.68%     82.58%      1277
+  │      high          86.90%    88.28%     87.58%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low      1043      234
+  │      high      206     1552
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_cross_attn_seed42 (10 folds)
+  │   Overall: acc 85.67%, macro-F1 85.23%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           84.06%    81.36%     82.69%      1277
+  │      high          86.77%    88.79%     87.77%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low      1039      238
+  │      high      197     1561
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_mixup_no_weights_seed123 (10 folds)
+  │   Overall: acc 85.11%, macro-F1 84.64%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           83.56%    80.42%     81.96%      1277
+  │      high          86.16%    88.51%     87.32%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low      1027      250
+  │      high      202     1556
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_mixup_no_weights_seed42 (10 folds)
+  │   Overall: acc 85.34%, macro-F1 84.88%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           83.77%    80.81%     82.26%      1277
+  │      high          86.41%    88.62%     87.50%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low      1032      245
+  │      high      200     1558
+  └────────────────────────────────────────────────────────────
+
+  ┌── tcn_to_bigru_seed123 (10 folds)
+  │   Overall: acc 85.57%, macro-F1 85.08%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           84.64%    80.27%     82.40%      1277
+  │      high          86.18%    89.42%     87.77%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low      1025      252
+  │      high      186     1572
+  └────────────────────────────────────────────────────────────
+
+  ┌── tcn_to_bigru_seed42 (10 folds)
+  │   Overall: acc 85.34%, macro-F1 84.90%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           83.44%    81.28%     82.35%      1277
+  │      high          86.66%    88.28%     87.46%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low      1038      239
+  │      high      206     1552
+  └────────────────────────────────────────────────────────────
+
+--------------------------------------------------------------------------------
+Experiment: binary / loso
+--------------------------------------------------------------------------------
+  [baseline_seed42_legacy] — no per-fold predictions available
+
+  ┌── concat_no_attn_seed123 (21 folds)
+  │   Overall: acc 77.83%, macro-F1 77.27%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           73.56%    73.84%     73.70%      1277
+  │      high          80.95%    80.72%     80.83%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low       943      334
+  │      high      339     1419
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 77.63%  SD 8.05  Min 63.83%  Max 92.59%
+  │      Worst 3: S1323=63.8%, S1271=65.7%, S1106=66.2%
+  │      Best 3:  S1434=88.4%, S1314=88.8%, S1417=92.6%
+  └────────────────────────────────────────────────────────────
+
+  ┌── concat_no_attn_seed42 (21 folds)
+  │   Overall: acc 78.98%, macro-F1 78.42%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           75.18%    74.71%     74.94%      1277
+  │      high          81.71%    82.08%     81.90%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low       954      323
+  │      high      315     1443
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 78.70%  SD 7.49  Min 67.35%  Max 91.98%
+  │      Worst 3: S1544=67.3%, S1323=67.4%, S1716=69.7%
+  │      Best 3:  S1030=88.0%, S1892=88.3%, S1417=92.0%
+  └────────────────────────────────────────────────────────────
+
+  ┌── ecg_only_seed123 (21 folds)
+  │   Overall: acc 77.46%, macro-F1 76.88%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           73.25%    73.14%     73.20%      1277
+  │      high          80.51%    80.60%     80.56%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low       934      343
+  │      high      341     1417
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 77.45%  SD 9.76  Min 57.50%  Max 92.59%
+  │      Worst 3: S1106=57.5%, S1544=61.2%, S1595=63.0%
+  │      Best 3:  S1629=86.6%, S1434=89.9%, S1417=92.6%
+  └────────────────────────────────────────────────────────────
+
+  ┌── ecg_only_seed42 (21 folds)
+  │   Overall: acc 78.88%, macro-F1 78.31%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           75.12%    74.47%     74.79%      1277
+  │      high          81.57%    82.08%     81.83%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low       951      326
+  │      high      315     1443
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 78.58%  SD 8.22  Min 64.54%  Max 92.59%
+  │      Worst 3: S1323=64.5%, S1716=66.4%, S1868=66.7%
+  │      Best 3:  S1314=87.3%, S1892=87.7%, S1417=92.6%
+  └────────────────────────────────────────────────────────────
+
+  ┌── eeg_only_seed123 (21 folds)
+  │   Overall: acc 77.73%, macro-F1 76.65%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           77.19%    66.80%     71.62%      1277
+  │      high          78.03%    85.67%     81.67%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low       853      424
+  │      high      252     1506
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 77.27%  SD 8.12  Min 59.55%  Max 93.83%
+  │      Worst 3: S1744=59.6%, S1323=66.0%, S1716=68.4%
+  │      Best 3:  S1030=84.8%, S1314=87.3%, S1417=93.8%
+  └────────────────────────────────────────────────────────────
+
+  ┌── eeg_only_seed42 (21 folds)
+  │   Overall: acc 78.62%, macro-F1 78.00%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           75.12%    73.53%     74.32%      1277
+  │      high          81.06%    82.31%     81.68%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low       939      338
+  │      high      311     1447
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 77.99%  SD 9.22  Min 56.18%  Max 93.21%
+  │      Worst 3: S1744=56.2%, S1629=64.7%, S1323=66.0%
+  │      Best 3:  S1030=86.1%, S1544=87.1%, S1417=93.2%
+  └────────────────────────────────────────────────────────────
+
+  ┌── full_seed123 (21 folds)
+  │   Overall: acc 79.18%, macro-F1 78.49%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           76.54%    72.83%     74.64%      1277
+  │      high          80.93%    83.79%     82.34%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low       930      347
+  │      high      285     1473
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 78.88%  SD 6.86  Min 67.38%  Max 92.59%
+  │      Worst 3: S1323=67.4%, S1544=68.7%, S1716=69.7%
+  │      Best 3:  S1030=86.7%, S1953=87.7%, S1417=92.6%
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_cross_attn_seed123 (21 folds)
+  │   Overall: acc 78.88%, macro-F1 77.74%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           79.72%    66.80%     72.69%      1277
+  │      high          78.42%    87.66%     82.78%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low       853      424
+  │      high      217     1541
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 78.62%  SD 10.96  Min 43.54%  Max 92.59%
+  │      Worst 3: S1544=43.5%, S1323=63.8%, S1372=70.4%
+  │      Best 3:  S1434=89.9%, S1314=90.3%, S1417=92.6%
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_cross_attn_seed42 (21 folds)
+  │   Overall: acc 77.86%, macro-F1 76.59%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           78.78%    64.84%     71.13%      1277
+  │      high          77.37%    87.32%     82.04%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low       828      449
+  │      high      223     1535
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 77.67%  SD 10.86  Min 40.82%  Max 93.21%
+  │      Worst 3: S1544=40.8%, S1372=64.8%, S1323=68.8%
+  │      Best 3:  S1953=87.1%, S1030=89.9%, S1417=93.2%
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_mixup_no_weights_seed123 (21 folds)
+  │   Overall: acc 77.69%, macro-F1 76.19%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           80.12%    62.49%     70.22%      1277
+  │      high          76.51%    88.74%     82.17%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low       798      479
+  │      high      198     1560
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 77.56%  SD 9.21  Min 63.27%  Max 92.59%
+  │      Worst 3: S1544=63.3%, S1337=63.6%, S1372=64.2%
+  │      Best 3:  S1434=89.9%, S1314=90.3%, S1417=92.6%
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_mixup_no_weights_seed42 (21 folds)
+  │   Overall: acc 78.52%, macro-F1 77.45%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           78.49%    67.42%     72.54%      1277
+  │      high          78.53%    86.58%     82.36%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low       861      416
+  │      high      236     1522
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 78.42%  SD 10.11  Min 44.90%  Max 92.59%
+  │      Worst 3: S1544=44.9%, S1323=67.4%, S1372=70.4%
+  │      Best 3:  S1434=89.1%, S1314=90.3%, S1417=92.6%
+  └────────────────────────────────────────────────────────────
+
+  ┌── tcn_to_bigru_seed123 (21 folds)
+  │   Overall: acc 78.81%, macro-F1 78.36%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           74.02%    76.51%     75.24%      1277
+  │      high          82.51%    80.49%     81.49%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low       977      300
+  │      high      343     1415
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 78.67%  SD 6.72  Min 65.96%  Max 92.59%
+  │      Worst 3: S1323=66.0%, S1716=69.1%, S1629=69.7%
+  │      Best 3:  S1717=87.0%, S1314=88.8%, S1417=92.6%
+  └────────────────────────────────────────────────────────────
+
+  ┌── tcn_to_bigru_seed42 (21 folds)
+  │   Overall: acc 77.03%, macro-F1 76.41%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           72.91%    72.28%     72.59%      1277
+  │      high          79.99%    80.49%     80.24%      1758
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low     high
+  │      low       923      354
+  │      high      343     1415
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 76.88%  SD 10.21  Min 50.62%  Max 94.44%
+  │      Worst 3: S1106=50.6%, S1544=57.8%, S1323=68.8%
+  │      Best 3:  S1434=87.0%, S1030=90.5%, S1417=94.4%
+  └────────────────────────────────────────────────────────────
+
+--------------------------------------------------------------------------------
+Experiment: ternary / 10fold
+--------------------------------------------------------------------------------
+  [baseline_seed42_legacy] — no per-fold predictions available
+
+  ┌── concat_no_attn_seed123 (10 folds)
+  │   Overall: acc 77.46%, macro-F1 76.97%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           79.01%    77.43%     78.21%       802
+  │      medium        80.73%    76.56%     78.59%      1587
+  │      high          69.22%    79.72%     74.10%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       621      163       18
+  │      medium    161     1215      211
+  │      high        4      127      515
+  └────────────────────────────────────────────────────────────
+
+  ┌── concat_no_attn_seed42 (10 folds)
+  │   Overall: acc 77.20%, macro-F1 76.85%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           75.54%    78.93%     77.20%       802
+  │      medium        80.69%    75.55%     78.03%      1587
+  │      high          71.87%    79.10%     75.31%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       633      157       12
+  │      medium    200     1199      188
+  │      high        5      130      511
+  └────────────────────────────────────────────────────────────
+
+  ┌── ecg_only_seed123 (10 folds)
+  │   Overall: acc 75.91%, macro-F1 75.48%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           73.83%    78.80%     76.24%       802
+  │      medium        79.20%    74.61%     76.83%      1587
+  │      high          71.35%    75.54%     73.38%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       632      159       11
+  │      medium    218     1184      185
+  │      high        6      152      488
+  └────────────────────────────────────────────────────────────
+
+  ┌── ecg_only_seed42 (10 folds)
+  │   Overall: acc 76.24%, macro-F1 75.80%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           73.37%    81.42%     77.19%       802
+  │      medium        80.66%    73.85%     77.11%      1587
+  │      high          70.66%    75.70%     73.09%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       653      134       15
+  │      medium    227     1172      188
+  │      high       10      147      489
+  └────────────────────────────────────────────────────────────
+
+  ┌── eeg_only_seed123 (10 folds)
+  │   Overall: acc 71.14%, macro-F1 70.32%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           70.86%    73.07%     71.95%       802
+  │      medium        74.21%    71.46%     72.81%      1587
+  │      high          64.56%    67.96%     66.21%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       586      199       17
+  │      medium    229     1134      224
+  │      high       12      195      439
+  └────────────────────────────────────────────────────────────
+
+  ┌── eeg_only_seed42 (10 folds)
+  │   Overall: acc 69.52%, macro-F1 68.68%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           65.76%    72.07%     68.77%       802
+  │      medium        73.39%    69.69%     71.49%      1587
+  │      high          65.64%    65.94%     65.79%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       578      204       20
+  │      medium    278     1106      203
+  │      high       23      197      426
+  └────────────────────────────────────────────────────────────
+
+  ┌── full_seed123 (10 folds)
+  │   Overall: acc 77.59%, macro-F1 77.04%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           76.34%    79.68%     77.97%       802
+  │      medium        80.38%    77.19%     78.75%      1587
+  │      high          72.85%    76.01%     74.39%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       639      151       12
+  │      medium    191     1225      171
+  │      high        7      148      491
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_cross_attn_seed123 (10 folds)
+  │   Overall: acc 76.71%, macro-F1 76.20%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           75.85%    77.56%     76.70%       802
+  │      medium        80.05%    75.87%     77.90%      1587
+  │      high          70.60%    77.71%     73.99%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       622      163       17
+  │      medium    191     1204      192
+  │      high        7      137      502
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_cross_attn_seed42 (10 folds)
+  │   Overall: acc 76.80%, macro-F1 76.31%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           74.94%    77.18%     76.04%       802
+  │      medium        79.48%    76.62%     78.02%      1587
+  │      high          73.05%    76.78%     74.87%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       619      171       12
+  │      medium    200     1216      171
+  │      high        7      143      496
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_mixup_no_weights_seed123 (10 folds)
+  │   Overall: acc 77.83%, macro-F1 76.51%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           80.98%    75.94%     78.38%       802
+  │      medium        76.77%    83.49%     79.99%      1587
+  │      high          76.84%    66.25%     71.16%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       609      185        8
+  │      medium    141     1325      121
+  │      high        2      216      428
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_mixup_no_weights_seed42 (10 folds)
+  │   Overall: acc 79.04%, macro-F1 77.96%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           82.05%    75.81%     78.81%       802
+  │      medium        78.08%    84.18%     81.02%      1587
+  │      high          78.04%    70.43%     74.04%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       608      187        7
+  │      medium    130     1336      121
+  │      high        3      188      455
+  └────────────────────────────────────────────────────────────
+
+  ┌── tcn_to_bigru_seed123 (10 folds)
+  │   Overall: acc 77.46%, macro-F1 77.21%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           75.06%    81.80%     78.28%       802
+  │      medium        81.20%    74.86%     77.90%      1587
+  │      high          72.64%    78.48%     75.45%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       656      138        8
+  │      medium    216     1188      183
+  │      high        2      137      507
+  └────────────────────────────────────────────────────────────
+
+  ┌── tcn_to_bigru_seed42 (10 folds)
+  │   Overall: acc 75.22%, macro-F1 74.89%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           74.64%    76.68%     75.65%       802
+  │      medium        79.22%    73.03%     76.00%      1587
+  │      high          68.05%    78.79%     73.03%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       615      176       11
+  │      medium    200     1159      228
+  │      high        9      128      509
+  └────────────────────────────────────────────────────────────
+
+--------------------------------------------------------------------------------
+Experiment: ternary / loso
+--------------------------------------------------------------------------------
+  [baseline_seed42_legacy] — no per-fold predictions available
+
+  ┌── concat_no_attn_seed123 (21 folds)
+  │   Overall: acc 65.04%, macro-F1 65.30%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           61.68%    72.44%     66.63%       802
+  │      medium        76.34%    54.69%     63.73%      1587
+  │      high          54.92%    81.27%     65.54%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       581      162       59
+  │      medium    347      868      372
+  │      high       14      107      525
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 64.33%  SD 10.22  Min 38.20%  Max 79.63%
+  │      Worst 3: S1744=38.2%, S1372=45.1%, S1868=51.9%
+  │      Best 3:  S1323=74.5%, S1106=78.1%, S1417=79.6%
+  └────────────────────────────────────────────────────────────
+
+  ┌── concat_no_attn_seed42 (21 folds)
+  │   Overall: acc 62.21%, macro-F1 62.48%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           57.81%    72.94%     64.50%       802
+  │      medium        74.91%    50.79%     60.53%      1587
+  │      high          52.48%    76.93%     62.40%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       585      153       64
+  │      medium    395      806      386
+  │      high       32      117      497
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 61.64%  SD 11.64  Min 38.20%  Max 82.10%
+  │      Worst 3: S1744=38.2%, S1372=40.1%, S1434=43.5%
+  │      Best 3:  S1106=75.6%, S1717=76.8%, S1417=82.1%
+  └────────────────────────────────────────────────────────────
+
+  ┌── ecg_only_seed123 (21 folds)
+  │   Overall: acc 62.17%, macro-F1 61.64%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           56.93%    61.47%     59.11%       802
+  │      medium        68.33%    60.37%     64.10%      1587
+  │      high          56.84%    67.49%     61.71%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       493      278       31
+  │      medium    329      958      300
+  │      high       44      166      436
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 61.32%  SD 12.50  Min 35.96%  Max 96.25%
+  │      Worst 3: S1744=36.0%, S1314=46.3%, S1105=51.6%
+  │      Best 3:  S1323=80.1%, S1417=80.9%, S1106=96.2%
+  └────────────────────────────────────────────────────────────
+
+  ┌── ecg_only_seed42 (21 folds)
+  │   Overall: acc 60.16%, macro-F1 59.59%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           53.24%    54.36%     53.79%       802
+  │      medium        69.86%    56.52%     62.49%      1587
+  │      high          52.90%    76.32%     62.48%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       436      265      101
+  │      medium    352      897      338
+  │      high       31      122      493
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 60.07%  SD 13.61  Min 29.63%  Max 94.38%
+  │      Worst 3: S1337=29.6%, S1372=43.2%, S1544=47.6%
+  │      Best 3:  S1323=78.0%, S1417=80.2%, S1106=94.4%
+  └────────────────────────────────────────────────────────────
+
+  ┌── eeg_only_seed123 (21 folds)
+  │   Overall: acc 60.36%, macro-F1 60.49%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           57.52%    67.71%     62.20%       802
+  │      medium        72.47%    50.60%     59.59%      1587
+  │      high          49.44%    75.23%     59.67%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       543      180       79
+  │      medium    366      803      418
+  │      high       35      125      486
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 59.68%  SD 10.80  Min 34.78%  Max 79.01%
+  │      Worst 3: S1434=34.8%, S1744=36.0%, S1271=48.3%
+  │      Best 3:  S1953=71.0%, S1337=72.2%, S1417=79.0%
+  └────────────────────────────────────────────────────────────
+
+  ┌── eeg_only_seed42 (21 folds)
+  │   Overall: acc 61.35%, macro-F1 61.38%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           54.41%    73.07%     62.37%       802
+  │      medium        71.83%    52.87%     60.91%      1587
+  │      high          55.32%    67.65%     60.86%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       586      171       45
+  │      medium    440      839      308
+  │      high       51      158      437
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 60.75%  SD 9.36  Min 39.86%  Max 77.78%
+  │      Worst 3: S1271=39.9%, S1744=41.6%, S1434=44.9%
+  │      Best 3:  S1717=68.8%, S1953=72.9%, S1417=77.8%
+  └────────────────────────────────────────────────────────────
+
+  ┌── full_seed123 (21 folds)
+  │   Overall: acc 65.37%, macro-F1 65.28%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           60.78%    69.58%     64.88%       802
+  │      medium        72.40%    60.18%     65.73%      1587
+  │      high          59.02%    72.91%     65.24%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       558      203       41
+  │      medium    346      955      286
+  │      high       14      161      471
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 64.79%  SD 10.10  Min 43.82%  Max 83.69%
+  │      Worst 3: S1744=43.8%, S1372=44.4%, S1868=54.6%
+  │      Best 3:  S1106=80.6%, S1417=80.9%, S1323=83.7%
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_cross_attn_seed123 (21 folds)
+  │   Overall: acc 64.35%, macro-F1 64.23%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           59.44%    66.71%     62.87%       802
+  │      medium        70.61%    60.11%     64.94%      1587
+  │      high          59.18%    71.83%     64.90%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       535      242       25
+  │      medium    338      954      295
+  │      high       27      155      464
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 64.00%  SD 9.30  Min 44.52%  Max 80.25%
+  │      Worst 3: S1953=44.5%, S1744=48.3%, S1337=56.2%
+  │      Best 3:  S1106=75.6%, S1323=78.0%, S1417=80.2%
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_cross_attn_seed42 (21 folds)
+  │   Overall: acc 65.14%, macro-F1 65.22%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           59.47%    73.19%     65.62%       802
+  │      medium        73.56%    57.84%     64.76%      1587
+  │      high          59.00%    73.07%     65.28%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       587      196       19
+  │      medium    360      918      309
+  │      high       40      134      472
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 64.83%  SD 8.86  Min 46.30%  Max 80.25%
+  │      Worst 3: S1372=46.3%, S1868=48.1%, S1434=55.1%
+  │      Best 3:  S1106=75.6%, S1717=76.1%, S1417=80.2%
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_mixup_no_weights_seed123 (21 folds)
+  │   Overall: acc 66.39%, macro-F1 64.04%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           64.76%    57.98%     61.18%       802
+  │      medium        66.01%    76.24%     70.76%      1587
+  │      high          70.25%    52.63%     60.18%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       465      324       13
+  │      medium    246     1210      131
+  │      high        7      299      340
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 66.38%  SD 11.75  Min 31.21%  Max 86.52%
+  │      Worst 3: S1105=31.2%, S1744=50.6%, S1337=52.5%
+  │      Best 3:  S1717=79.7%, S1629=81.5%, S1323=86.5%
+  └────────────────────────────────────────────────────────────
+
+  ┌── no_mixup_no_weights_seed42 (21 folds)
+  │   Overall: acc 64.58%, macro-F1 60.48%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           69.98%    53.49%     60.64%       802
+  │      medium        63.44%    79.27%     70.48%      1587
+  │      high          62.19%    42.26%     50.32%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       429      364        9
+  │      medium    172     1258      157
+  │      high       12      361      273
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 64.46%  SD 12.58  Min 38.89%  Max 96.88%
+  │      Worst 3: S1417=38.9%, S1105=45.2%, S1744=48.3%
+  │      Best 3:  S1629=76.5%, S1323=86.5%, S1106=96.9%
+  └────────────────────────────────────────────────────────────
+
+  ┌── tcn_to_bigru_seed123 (21 folds)
+  │   Overall: acc 64.81%, macro-F1 64.80%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           65.77%    67.33%     66.54%       802
+  │      medium        73.54%    57.97%     64.83%      1587
+  │      high          52.65%    78.48%     63.02%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       540      211       51
+  │      medium    262      920      405
+  │      high       19      120      507
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 63.94%  SD 9.86  Min 39.33%  Max 80.86%
+  │      Worst 3: S1744=39.3%, S1434=45.7%, S1629=54.6%
+  │      Best 3:  S1716=73.7%, S1323=78.7%, S1417=80.9%
+  └────────────────────────────────────────────────────────────
+
+  ┌── tcn_to_bigru_seed42 (21 folds)
+  │   Overall: acc 64.09%, macro-F1 64.11%
+  │
+  │   Per-class metrics:
+  │      Class      Precision    Recall     F1         Support 
+  │      low           59.77%    72.44%     65.50%       802
+  │      medium        71.87%    57.15%     63.67%      1587
+  │      high          57.05%    70.74%     63.17%       646
+  │
+  │   Confusion matrix (rows: true, cols: predicted):
+  │            low   medium     high
+  │      low       581      180       41
+  │      medium    377      907      303
+  │      high       14      175      457
+  │
+  │   Per-subject accuracy (LOSO):
+  │      Mean 63.30%  SD 9.98  Min 37.08%  Max 80.86%
+  │      Worst 3: S1744=37.1%, S1106=47.5%, S1868=52.8%
+  │      Best 3:  S1030=73.4%, S1717=74.6%, S1417=80.9%
+  └────────────────────────────────────────────────────────────

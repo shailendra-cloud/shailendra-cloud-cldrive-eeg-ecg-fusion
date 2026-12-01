@@ -1,0 +1,7 @@
+# PyTorch with CUDA is assumed to be installed already (the paper's runs used 2.4.1 and 2.5.1).
+torch>=2.1.0
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+# data preparation only (real_data_preprocessing.py)
+pandas>=2.0

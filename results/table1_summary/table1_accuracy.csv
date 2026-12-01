@@ -1,0 +1,18 @@
+group,method,modality,params_binary_head,binary_10fold_acc,binary_loso_acc,ternary_10fold_acc,ternary_loso_acc,binary_10fold_sig,binary_loso_sig,ternary_10fold_sig,ternary_loso_sig
+Unimodal CNNs - EEG only,ShallowConvNet,EEG,20722,75.17,74.71,61.68,59.13,*,n.s.,*,n.s.
+Unimodal CNNs - EEG only,DeepConvNet,EEG,276827,57.83,67.51,47.18,49.52,*,*,*,***
+Unimodal CNNs - EEG only,EEGNet,EEG,3730,72.16,69.28,50.20,45.11,*,*,*,***
+Unimodal CNNs - EEG only,EEGTCNet,EEG,3990,69.90,66.87,39.75,38.82,*,*,*,***
+Unimodal CNNs - EEG only,ATCNet,EEG,107818,76.99,72.14,57.51,46.81,*,n.s.,*,***
+Unimodal CNNs - EEG only,EEG Conformer,EEG,1825666,70.70,70.98,56.54,50.76,*,n.s.,*,***
+Unimodal CNNs - ECG only,ShallowConvNet,ECG,32722,59.37,70.27,46.70,54.86,*,*,*,***
+Unimodal CNNs - ECG only,DeepConvNet,ECG,288602,56.03,75.59,47.58,57.16,*,n.s.,*,**
+Unimodal CNNs - ECG only,EEGNet,ECG,6274,57.84,63.97,37.60,40.24,*,**,*,***
+Unimodal CNNs - ECG only,EEGTCNet,ECG,3974,54.46,56.22,35.29,33.57,*,*,*,***
+Unimodal CNNs - ECG only,ATCNet,ECG,107786,77.51,65.77,58.45,39.30,*,*,*,***
+Unimodal CNNs - ECG only,EEG Conformer,ECG,3564866,54.02,54.78,34.53,41.80,*,*,*,***
+Multimodal fusion - EEG + ECG,Early fusion (concat),Both,57634,81.05,75.28,61.85,47.07,*,n.s.,*,***
+Multimodal fusion - EEG + ECG,Late fusion (logit avg.),Both,113700,84.35,75.85,66.36,52.61,n.s.,n.s.,*,***
+Multimodal fusion - EEG + ECG,GMU,Both,121698,84.78,76.87,67.63,54.52,n.s.,n.s.,*,**
+Multimodal fusion - EEG + ECG,MulT,Both,422178,80.61,75.09,70.43,53.43,*,n.s.,*,**
+Proposed,Proposed,Both,2169712,85.24,77.72,77.63,64.25,reference,reference,reference,reference
