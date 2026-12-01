@@ -1,6 +1,7 @@
 # Attention-Based Multimodal EEG-ECG Fusion for Driver Cognitive Load Assessment
 
 Tanishq Bansal, Manasvi Gupta, Manju Khurana and Shailendra Tiwari
+
 Department of Computer Science and Engineering, Thapar Institute of Engineering and Technology,
 Patiala, India
 
@@ -10,6 +11,11 @@ Conference on Data Science and Management of Data (13 to 16 December 2026, Gandh
 The paper proposes an attention-based network that fuses electroencephalogram (EEG) and
 electrocardiogram (ECG) windows to classify a driver's cognitive load on the public CL-Drive
 dataset. It compares the network with 16 baselines that are trained through one shared pipeline.
+
+![Architecture of the proposed EEG-ECG fusion network](figures/fig1_architecture.png)
+
+*Figure 1 of the paper. Modality-specific extractors feed attention-based fusion (self-attention
+and bidirectional cross-attention), a temporal convolutional network and a classification head.*
 
 ## Contents
 
@@ -23,6 +29,7 @@ dataset. It compares the network with 16 baselines that are trained through one 
 | `baseline_tests.py`, `ablation_tests.py`, `driver_and_aggregator_tests.py`, `per_class_analysis_tests.py`, `killer_tests.py`, `test_model.py` | Unit tests of the models, the drivers and the shared pipeline |
 | `run_all.sh`, `check_gpu_util.py`, `probe_env.py` | Runner for the proposed model; GPU log summary; environment report |
 | `results/` | Per-fold result files behind Table 2 and Figure 3; summary of Table 1 |
+| `figures/` | Figure 1 of the paper: architecture of the proposed model |
 | `data/` | Empty. See `data/README.md` |
 
 The Python and shell files are unchanged copies from the project's working folder (version of
